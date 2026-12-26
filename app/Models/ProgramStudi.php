@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ProgramStudi extends Model
+{
+    protected $fillable = [
+        'nama',
+        'slug',
+        'jenjang',
+        'akreditasi',
+        'deskripsi',
+        'gambar',
+    ];
+}

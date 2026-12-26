@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Berita extends Model
+{
+    protected $fillable = [
+        'judul',
+        'slug',
+        'isi',
+        'gambar',
+        'tanggal_publish',
+        'is_published',
+    ];
+}
