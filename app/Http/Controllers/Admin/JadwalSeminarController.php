@@ -34,7 +34,7 @@ class JadwalSeminarController extends Controller
             'waktu_selesai' => ['nullable', 'string', 'max:20'],
         ]);
 
-        $data['jenjang'] = $data['jenjang'] ?? 'S2 & S3';
+        $data['jenjang'] = $data['jenjang'] ?? 'S2';
         $data['narasumber'] = $data['narasumber'] ?? 'Akan diumumkan';
         $data['status'] = $data['status'] ?? 'Mendatang';
         $data['waktu_mulai'] = $data['waktu_mulai'] ?? '09:00';
@@ -66,7 +66,7 @@ class JadwalSeminarController extends Controller
             'waktu_selesai' => ['nullable', 'string', 'max:20'],
         ]);
 
-        $data['jenjang'] = $data['jenjang'] ?? $seminar->jenjang ?? 'S2 & S3';
+        $data['jenjang'] = $data['jenjang'] ?? $seminar->jenjang ?? 'S2';
         $data['narasumber'] = $data['narasumber'] ?? $seminar->narasumber ?? 'Akan diumumkan';
         $data['status'] = $data['status'] ?? $seminar->status ?? 'Mendatang';
         $data['waktu_mulai'] = $data['waktu_mulai'] ?? $seminar->waktu_mulai ?? '09:00';
