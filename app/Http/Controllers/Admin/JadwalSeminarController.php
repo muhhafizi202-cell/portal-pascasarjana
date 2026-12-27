@@ -27,8 +27,10 @@ class JadwalSeminarController extends Controller
             'tanggal' => ['required', 'date'],
             'lokasi' => ['required', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
+            'jenjang' => ['nullable', 'string', 'max:50'],
         ]);
 
+        $data['jenjang'] = $data['jenjang'] ?? 'S2 & S3';
         $data['slug'] = Str::slug($data['judul']) . '-' . Str::random(5);
 
         JadwalSeminar::create($data);
@@ -49,7 +51,10 @@ class JadwalSeminarController extends Controller
             'tanggal' => ['required', 'date'],
             'lokasi' => ['required', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
+            'jenjang' => ['nullable', 'string', 'max:50'],
         ]);
+
+        $data['jenjang'] = $data['jenjang'] ?? $seminar->jenjang ?? 'S2 & S3';
 
         $seminar->update($data);
 
