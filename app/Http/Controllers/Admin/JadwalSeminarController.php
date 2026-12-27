@@ -28,9 +28,13 @@ class JadwalSeminarController extends Controller
             'lokasi' => ['required', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
             'jenjang' => ['nullable', 'string', 'max:50'],
+            'narasumber' => ['nullable', 'string', 'max:255'],
+            'status' => ['nullable', 'string', 'max:50'],
         ]);
 
         $data['jenjang'] = $data['jenjang'] ?? 'S2 & S3';
+        $data['narasumber'] = $data['narasumber'] ?? 'Akan diumumkan';
+        $data['status'] = $data['status'] ?? 'Mendatang';
         $data['slug'] = Str::slug($data['judul']) . '-' . Str::random(5);
 
         JadwalSeminar::create($data);
@@ -52,9 +56,13 @@ class JadwalSeminarController extends Controller
             'lokasi' => ['required', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
             'jenjang' => ['nullable', 'string', 'max:50'],
+            'narasumber' => ['nullable', 'string', 'max:255'],
+            'status' => ['nullable', 'string', 'max:50'],
         ]);
 
         $data['jenjang'] = $data['jenjang'] ?? $seminar->jenjang ?? 'S2 & S3';
+        $data['narasumber'] = $data['narasumber'] ?? $seminar->narasumber ?? 'Akan diumumkan';
+        $data['status'] = $data['status'] ?? $seminar->status ?? 'Mendatang';
 
         $seminar->update($data);
 
