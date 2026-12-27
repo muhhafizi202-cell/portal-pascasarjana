@@ -30,11 +30,15 @@ class JadwalSeminarController extends Controller
             'jenjang' => ['nullable', 'string', 'max:50'],
             'narasumber' => ['nullable', 'string', 'max:255'],
             'status' => ['nullable', 'string', 'max:50'],
+            'waktu_mulai' => ['nullable', 'string', 'max:20'],
+            'waktu_selesai' => ['nullable', 'string', 'max:20'],
         ]);
 
         $data['jenjang'] = $data['jenjang'] ?? 'S2 & S3';
         $data['narasumber'] = $data['narasumber'] ?? 'Akan diumumkan';
         $data['status'] = $data['status'] ?? 'Mendatang';
+        $data['waktu_mulai'] = $data['waktu_mulai'] ?? '09:00';
+        $data['waktu_selesai'] = $data['waktu_selesai'] ?? '11:00';
         $data['slug'] = Str::slug($data['judul']) . '-' . Str::random(5);
 
         JadwalSeminar::create($data);
@@ -58,11 +62,15 @@ class JadwalSeminarController extends Controller
             'jenjang' => ['nullable', 'string', 'max:50'],
             'narasumber' => ['nullable', 'string', 'max:255'],
             'status' => ['nullable', 'string', 'max:50'],
+            'waktu_mulai' => ['nullable', 'string', 'max:20'],
+            'waktu_selesai' => ['nullable', 'string', 'max:20'],
         ]);
 
         $data['jenjang'] = $data['jenjang'] ?? $seminar->jenjang ?? 'S2 & S3';
         $data['narasumber'] = $data['narasumber'] ?? $seminar->narasumber ?? 'Akan diumumkan';
         $data['status'] = $data['status'] ?? $seminar->status ?? 'Mendatang';
+        $data['waktu_mulai'] = $data['waktu_mulai'] ?? $seminar->waktu_mulai ?? '09:00';
+        $data['waktu_selesai'] = $data['waktu_selesai'] ?? $seminar->waktu_selesai ?? '11:00';
 
         $seminar->update($data);
 
